@@ -1,67 +1,136 @@
-﻿namespace Matrici1
+﻿using System;
+
+namespace Matrici1
 {
     internal class Program
     {
-        static void Main(string[] args)
+        static float somma(int[,] matrice)
         {
-            int[,] M = { { 5, 4 }, { 7, 4 }, { 1, 12 } };
-            int[,] L = new int[M.GetLength(0), M.GetLength(1)];
-            int somma = 0, a = 0, min = 10000000, max = -1000000;
-            double media = 0;
-            bool dentro = false;
-
-            Console.WriteLine("dimmi un numero");
-            int num = Convert.ToInt32(Console.ReadLine());
-
-            for(int i = 0; i <  M.GetLength(0); i++)
+            float somma = 0;
+            for (int i = 0; i < matrice.GetLength(0); i++)
             {
-                for(int j = 0; j < M.GetLength(1); j++)
+                for (int j = 0; j < matrice.GetLength(1); j++)
                 {
-                    somma = somma + M[i, j];
+                    somma = somma + matrice[i, j];
+                }
+            }
+
+            return somma;
+        } 
+        static float media(int[,] matrice)
+        {
+            float media = 0;
+            int a = 0;
+
+            for (int i = 0; i < matrice.GetLength(0); i++)
+            {
+                for (int j = 0; j < matrice.GetLength(1); j++)
+                {
                     a++;
-                    if (M[i,j] < min)
-                    {
-                        min = M[i,j];
-                    }
+                }
+            }
 
-                    if(M[i,j] > max)
-                    {
-                        max = M[i,j];
-                    }
+            media = somma(matrice) / a;
+            return media;
+        }
+        static int min(int[,] matrice)
+        {
+            int min = 10000000;
 
-                    if (M[i,j] == num)
+            for (int i = 0; i < matrice.GetLength(0); i++)
+            {
+                for (int j = 0; j < matrice.GetLength(1); j++)
+                {
+                    if (matrice[i, j] < min)
                     {
-                        dentro = true;
+                        min = matrice[i, j];
                     }
                 }
             }
 
-            Console.WriteLine("La somma è:" + somma);
-            media = somma / a;
-            Console.WriteLine("La media è:" + media);
-            Console.WriteLine("Il numero piu piccolo è:" + min);
-            Console.WriteLine("Il numero piu grande è:" + max);
+            return min;
+        }
+        static int max( int[,] matrice)
+        {
+            int max = -100000;
 
-            if(dentro == true)
+            for (int i = 0; i < matrice.GetLength(0); i++)
             {
-                Console.WriteLine("Il numero inserito è all'interno della matrice");
+                for (int j = 0; j < matrice.GetLength(1); j++)
+                {
+                    if (matrice[i, j] > max)
+                    {
+                        max = matrice[i, j];
+                    }
+                }
+            }
+
+            return max;
+        }
+        static bool trovato(int[,] matrice)
+        {
+            bool trovato = false;
+
+            Console.Write("dimmi un numero");
+            int num = Convert.ToInt32(Console.ReadLine());
+
+            for (int i = 0; i < matrice.GetLength(0); i++)
+            {
+                for (int j = 0; j < matrice.GetLength(1); j++)
+                {
+                    
+                    if (matrice[i, j] == num)
+                    {
+                        trovato = true;
+                    }
+                }
+            }
+
+            return trovato;
+        }
+
+        static int[,] copia(int[,] matrice)
+        {
+            int[,] L = new int[matrice.GetLength(0), matrice.GetLength(1)];
+
+            for (int i = 0; i < matrice.GetLength(0); i++)
+            {
+                for (int j = 0; j < matrice.GetLength(1); j++)
+                {
+                    L[i, j] = matrice[i, j];
+                }
+            }
+
+            return L;
+        }
+        static void Main(string[] args)
+        {
+            int[,] M = { { 5, 4 }, { 7, 4 }, { 1, 12 } };
+            int[,] L = copia(M);
+
+            Console.WriteLine(somma(M));
+            Console.WriteLine(media(M));
+            Console.WriteLine(min(M));
+            Console.WriteLine(max(M));
+            
+            if(trovato(M) == true) {
+
+                Console.WriteLine("Il numero inserito è presente nella matrice");
             }
             else
             {
-                Console.WriteLine("Il numero inserito non è all'interno della matrice");
+                Console.WriteLine("Il numero inserito non è presente nella matrice");
+
             }
 
             for(int i = 0; i < M.GetLength(0); i++)
             {
-                for(int j = 0; j < M.GetLength(1); j++)
+                for( int j = 0; j <  M.GetLength(1); j++)
                 {
-                    L[i,j] = M[i,j];
-                    Console.Write(L[i,j]);
+                    Console.Write(L[i, j]);
                     Console.Write(" ");
                 }
-
                 Console.WriteLine();
-                
             }
         }
     }
